@@ -41,7 +41,6 @@ def id_solve(datasets: dict, list_of_id_to_check: list, table_names: list) -> di
             for name, data in datasets.items():
                 for j in range(len(data.columns)):
                     if (data.columns[j] == columna_nombre) and (name != table_name):
-
                         for i in range(len(data.index)):
                             if isinstance(id_user_n, (list, np.ndarray)):
                                 # iteramos cada elemento de la lista
