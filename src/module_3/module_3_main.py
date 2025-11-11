@@ -63,7 +63,6 @@ def main():
     # 5. --- We do the actual task
 
     if 2 in tasks:
-
         # We prepare the 3 datasets
         segmented_datasets = {}
         segmented_datasets = func.prepare_data_sets(feture_frame)
@@ -131,7 +130,6 @@ def main():
 
         print(x_train_val.shape)
         print(len(y_train_val))
-
 
 
 if __name__ == "__main__":
