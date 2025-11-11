@@ -50,7 +50,6 @@ def get_data(output_dir: str) -> dict:
 
 
 def general_check(dataset: pd.DataFrame) -> list:
-   
     """Return basic info about the dataset."""
     if dataset.empty:
         return [True]
@@ -59,13 +58,11 @@ def general_check(dataset: pd.DataFrame) -> list:
 
 
 def type_NaN_data(dataset: pd.DataFrame) -> list[dict]:
-   
     """Return [ {column: dtype}, {column: NaN_count} ]"""
     return [dataset.dtypes.astype(str).to_dict(), dataset.isna().sum().to_dict()]
 
 
 def duplicate_columns(dataset: pd.DataFrame, sample: int = 1000) -> list[tuple]:
-    
     """
     Return list of duplicate numeric columns.
     Uses a small random sample for large datasets to speed up comparison.
@@ -99,7 +96,6 @@ def duplicate_columns(dataset: pd.DataFrame, sample: int = 1000) -> list[tuple]:
 
 
 def calculation_min_max_str(dataset: pd.DataFrame) -> dict:
-   
     """Vectorized min, max, mean per column."""
 
     ret = {}
@@ -125,7 +121,6 @@ def calculation_min_max_str(dataset: pd.DataFrame) -> dict:
 
 
 def sanity_check(dataset: pd.DataFrame, name: str = "dataset") -> dict:
-   
     """Run all checks efficiently on a single DataFrame."""
     list_res = general_check(dataset)
 
@@ -144,7 +139,6 @@ def sanity_check(dataset: pd.DataFrame, name: str = "dataset") -> dict:
 def show_data_quality(
     data_quality: dict, dataset: pd.DataFrame, number: int, dir: str
 ) -> None:
-   
     """Generate Markdown report for a single dataset."""
     output_file = f"{dir}{number}.md"
 
@@ -192,7 +186,6 @@ def show_data_quality(
 
 
 def prepare_data_sets(data: pd.DataFrame) -> dict:
-   
     """This function returns 3 data sets that follow the next rules
     - the dictonaty conaints traingin, validation and test
     - in every data set, the orders have at list 5 items
@@ -259,7 +252,6 @@ def Ridge(
     alphas: list,
     train_cols: list,
 ) -> dict:
-    
     """
     Entrena modelos Ridge (Logistic Regression con L2) para distintos valores
     de alpha (C).
@@ -290,7 +282,6 @@ def Lasso(
     alphas: list,
     train_cols: list,
 ) -> dict:
-    
     """
     Entrena modelos Lasso (Logistic Regression con L1) para distintos
     valores de alpha.
@@ -316,7 +307,6 @@ def Lasso(
 
 
 def plot_ROC_PR(results_generael: dict) -> dict:
-
     """
     - Dibuja curvas ROC y Precision-Recall para todos los modelos y alphas,
     incluyendo el baseline.
@@ -413,7 +403,6 @@ def plot_ROC_PR(results_generael: dict) -> dict:
 def var_imp(
     x_train: pd.DataFrame, y_train: pd.Series, best_alphas: dict, train_cols: list
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    
     best_ridge_alpha = best_alphas["ridge"]["alpha"]
     best_lasso_alpha = best_alphas["lasso"]["alpha"]
 
@@ -453,7 +442,6 @@ def var_imp(
 
 
 def plot_coeff_imp(pipe_coeff_l2: pd.DataFrame, pipe_coeff_l1: pd.DataFrame) -> None:
-    
     pipe_coeffs = pd.concat([pipe_coeff_l2, pipe_coeff_l1])
 
     # Convert to categorical

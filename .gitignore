@@ -154,4 +154,5 @@ cython_debug/
 *.parquet
 *.csv
 *.md
+*.pkl
 !README.md
