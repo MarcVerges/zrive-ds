@@ -149,7 +149,9 @@ cython_debug/
 
 
 # Custom ignored files
+*.feather
 *.env
+*.png
 *.txt
 *.parquet
 *.csv
